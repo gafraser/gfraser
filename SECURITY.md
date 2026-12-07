@@ -9,8 +9,9 @@ A static site with no server-side code, database, forms or comments. The main ri
 | Risk | Control |
 |---|---|
 | Script injection via content | Raw HTML in Markdown is not rendered (`markup.goldmark.renderer.unsafe = false`). The Links page only outputs `http(s)` URLs. |
-| Script injection / third-party script | Content Security Policy (meta tag): `script-src 'self'` plus Google Tag Manager only when analytics is on; `object-src 'none'`; `base-uri 'self'`; `form-action 'none'`; `upgrade-insecure-requests`. No inline scripts; the CI build fails if one appears. |
-| Subresource tampering | Theme JS and the analytics bootstrap are fingerprinted and loaded with Subresource Integrity (`integrity=`). |
+| Script injection / third-party script | Content Security Policy (meta tag): `script-src 'self'` plus `static.cloudflareinsights.com` (and `connect-src` `cloudflareinsights.com`) only when analytics is on; `object-src 'none'`; `base-uri 'self'`; `form-action 'none'`; `upgrade-insecure-requests`. No inline scripts; the CI build fails if one appears. |
+| Subresource tampering | Theme JS is fingerprinted and loaded with Subresource Integrity (`integrity=`). The Cloudflare analytics beacon can't be pinned this way, because Cloudflare updates it in place; it is the one third-party script on the site and is limited by the CSP. |
+| Privacy / PECR | Cloudflare Web Analytics stores nothing on visitors' devices, so no consent banner is needed. The only device storage is the theme's light/dark choice, written only when a visitor clicks the toggle and covered by the 'appearance' exception. Both are explained on `/pages/privacy/`, linked from every page footer. |
 | Comment spam / third-party tracking | Disqus removed; the `comments.html` partial is replaced with an empty override. |
 | Referrer leakage | `Referrer-Policy: strict-origin-when-cross-origin` (meta). External links use `rel="noopener noreferrer"`. |
 | Build supply chain | Actions pinned to full commit SHAs; Hugo binary verified against the release SHA-256 checksums; theme pinned by submodule commit; Dependabot PRs are built but never auto-deployed. |

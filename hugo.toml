@@ -23,8 +23,7 @@ buildExpired = false
   [services.rss]
     limit = 20
   # Comments are switched off: no Disqus shortname, and layouts/partials/comments.html is empty.
-  # Google Analytics is NOT configured here on purpose: the theme's built-in loader uses an
-  # inline script, which a strict Content Security Policy blocks. See [params.analytics].
+  # No Google Analytics: analytics is Cloudflare Web Analytics, see [params.analytics].
 
 # Link entries (content/links/*.md) never get a page of their own: they appear only on /links/
 # and in /links/index.xml, and stay out of the sitemap. Targeted at regular pages only, so the
@@ -89,9 +88,10 @@ buildExpired = false
     description = "Information and posts related to Operational Resilience, Cyber and Organisational Strategy"
 
   [params.analytics]
-    # Google Analytics 4 measurement ID. Set to "" to switch analytics off entirely
-    # (the CSP is tightened automatically when it is off).
-    googleAnalyticsID = "G-R6BLB4GJQJ"
+    # Cloudflare Web Analytics site token (Cloudflare dashboard -> Web Analytics -> Manage site).
+    # Cookieless: it stores nothing on visitors' devices, so no consent banner is needed.
+    # Leave "" to switch analytics off entirely (the CSP then drops the Cloudflare entries).
+    cloudflareToken = ""
 
   [params.webmanifest]
     name = "Respond:Recover"

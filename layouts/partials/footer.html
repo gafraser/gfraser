@@ -1,0 +1,20 @@
+{{- /* Override of the theme footer: identical, plus a link to the privacy page. */ -}}
+<footer class="footer">
+    <span class="footer_item"> </span>
+    &nbsp;
+
+    <div class="footer_social-icons">
+        {{- partial "socialIcons.html" site.Params.socialIcons -}}
+    </div>
+    <small class="footer_copyright">
+        © {{ now.Format "2006" }} {{ .Site.Params.author.name }}.
+        {{ T "footer.disclaimer" | safeHTML }}
+        {{ with site.GetPage "/pages/privacy" }}<a href="{{ .RelPermalink }}">Privacy</a>{{ end }}
+    </small>
+</footer>
+
+{{- if .Site.Params.goToTop -}}
+<a href="#" title="{{ T "footer.go_to_top" }}" id="totop">
+    {{ partial "svgs/arrowUp.svg" (dict "height" 48 "width" 48) . }}
+</a>
+{{- end -}}

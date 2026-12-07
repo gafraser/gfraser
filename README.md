@@ -25,12 +25,12 @@ New posts start as **drafts**. Drafts and future-dated posts are never published
 
 | Path | What it is |
 |---|---|
-| `hugo.toml` | Site configuration (menu, social links, analytics ID) |
+| `hugo.toml` | Site configuration (menu, social links, Cloudflare analytics token) |
 | `content/posts/` | Blog posts (one Markdown file each) |
 | `content/links/` | Links page entries: no page of their own, listed on `/links/` and in `/links/index.xml` |
 | `content/pages/about.md` | About page (`/pages/about/`; `/about/` redirects here) |
-| `layouts/` | Site overrides of the theme: CSP, analytics, Links page, RSS, comments disabled |
-| `assets/` | Analytics bootstrap script and Links page styles |
+| `layouts/` | Site overrides of the theme: CSP, analytics, Links page, RSS, footer privacy link, comments disabled |
+| `assets/` | Links page styles |
 | `static/Images/` | Images used in posts |
 | `themes/hugo-blog-awesome/` | Theme, a git submodule pinned to commit `5056c6e` (v1.19.0+1) |
 | `.pages.yml` | Pages CMS editor configuration |
@@ -46,7 +46,7 @@ hugo server            # needs Hugo extended 0.140.2, the version CI uses
 
 ## Changing things
 
-- **Turn analytics off:** in `hugo.toml`, set `params.analytics.googleAnalyticsID = ""`. The CSP tightens automatically.
+- **Analytics:** Cloudflare Web Analytics, which is cookieless, so no consent banner is needed. The token is `params.analytics.cloudflareToken` in `hugo.toml`; set it to `""` to switch analytics off (the CSP tightens automatically). If you change what the site collects, update `content/pages/privacy.md`.
 - **Use the visual editor in Pages CMS:** in `.pages.yml`, change the posts `body` field from `type: text` to `type: rich-text`.
   The visual editor rewrites the whole body when it saves, which can alter footnotes and reference-style images in older posts.
 - **Update the theme or Hugo:** Dependabot opens pull requests. They're built and checked, but nothing deploys until you merge.

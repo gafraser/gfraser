@@ -5,15 +5,19 @@
   GitHub Pages cannot send custom HTTP response headers, so the Content Security Policy and the
   Referrer Policy are delivered as <meta> tags. Limits of the meta form, noted in SECURITY.md:
   frame-ancestors, report-uri and sandbox are ignored by browsers when set this way.
+
+  Analytics: Cloudflare Web Analytics (cookieless). Script and beacon hosts are the ones Cloudflare
+  documents for a manually embedded snippet: script from static.cloudflareinsights.com, data sent
+  to cloudflareinsights.com.
 */ -}}
-{{- $ga := site.Params.analytics.googleAnalyticsID | default "" -}}
-{{- $useGA := and $ga hugo.IsProduction -}}
+{{- $cfToken := site.Params.analytics.cloudflareToken | default "" -}}
+{{- $useCF := and $cfToken hugo.IsProduction -}}
 
 {{- $scriptSrc := slice "'self'" -}}
 {{- $connectSrc := slice "'self'" -}}
-{{- if $useGA -}}
-  {{- $scriptSrc = $scriptSrc | append "https://www.googletagmanager.com" -}}
-  {{- $connectSrc = $connectSrc | append "https://*.google-analytics.com" "https://*.analytics.google.com" "https://*.googletagmanager.com" -}}
+{{- if $useCF -}}
+  {{- $scriptSrc = $scriptSrc | append "https://static.cloudflareinsights.com" -}}
+  {{- $connectSrc = $connectSrc | append "https://cloudflareinsights.com" -}}
 {{- end -}}
 
 {{- $csp := slice
@@ -32,9 +36,6 @@
 <meta http-equiv="Content-Security-Policy" content="{{ delimit $csp "; " }}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
-{{- if $useGA }}
-{{- /* GA4 loaded without any inline script, so the CSP does not need 'unsafe-inline'. */}}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ $ga }}"></script>
-{{- $gaInit := resources.Get "js/ga-init.js" | minify | fingerprint }}
-<script src="{{ $gaInit.RelPermalink }}" integrity="{{ $gaInit.Data.Integrity }}" data-ga-id="{{ $ga }}"></script>
+{{- if $useCF }}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ printf "{\"token\": %q}" $cfToken }}'></script>
 {{- end }}
