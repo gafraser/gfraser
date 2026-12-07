@@ -1,0 +1,154 @@
+# Pages CMS configuration — https://pagescms.org/docs/
+# Every save in the CMS is a commit to the `main` branch; GitHub Actions then rebuilds and
+# deploys the site (usually live within 1–2 minutes).
+
+media:
+  input: static/Images
+  output: /Images
+
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: content/posts
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, draft]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Publish date
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ss"
+      - name: draft
+        label: Draft (not published while ticked)
+        type: boolean
+        default: true
+      - name: description
+        label: Summary for search engines and social cards
+        type: text
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: toc
+        label: Show table of contents
+        type: boolean
+        default: false
+      - name: body
+        label: Body (Markdown)
+        description: "Markdown text. Images: upload under Media, then insert ![Alt text](/Images/file-name.png)."
+        type: text
+
+  - name: links
+    label: Links
+    type: collection
+    path: content/links
+    filename: "{year}-{month}-{day}-{primary}.md"
+    exclude: [_index.md]
+    view:
+      fields: [title, date, draft]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: link
+        label: URL
+        description: Must start with https:// (other schemes are ignored by the site).
+        type: string
+        required: true
+        pattern:
+          regex: "^https?://\\S+$"
+          message: "Enter a full web address starting with https://"
+      - name: date
+        label: Date added
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ss"
+      - name: draft
+        label: Draft (hidden while ticked)
+        type: boolean
+        default: false
+      - name: labels
+        label: Labels
+        type: string
+        list: true
+      - name: body
+        label: Note (optional)
+        type: text
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: content/pages
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ss"
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: aliases
+        label: Old URLs that should redirect here
+        type: string
+        list: true
+      - name: body
+        label: Body (Markdown)
+        description: "Markdown text. Images: upload under Media, then insert ![Alt text](/Images/file-name.png)."
+        type: text
+
+  - name: links-page
+    label: Links page intro
+    type: file
+    path: content/links/_index.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: cascade
+        label: Build settings (do not change)
+        type: object
+        hidden: true
+        fields:
+          - name: build
+            type: object
+            fields:
+              - name: render
+                type: string
+              - name: list
+                type: string
+          - name: sitemap
+            type: object
+            fields:
+              - name: disable
+                type: boolean
+      - name: body
+        label: Intro text
+        type: text

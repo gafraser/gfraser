@@ -1,0 +1,50 @@
+{{- define "main" -}}
+{{- /*
+  Links page: a reading list of external pages, managed in Pages CMS (content/links/*.md).
+  Each entry is never rendered as its own page (see the cascade in content/links/_index.md);
+  this list links straight out to the source.
+*/ -}}
+<div class="wrapper list-page">
+    <header class="header">
+        <h1 class="header-title center">{{ .Title }}</h1>
+    </header>
+    <main class="page-content" aria-label="Content">
+        {{- with .Content }}
+        <div class="links-intro">{{ . }}</div>
+        {{- end }}
+
+        {{- $links := .Pages.ByDate.Reverse }}
+        {{- if not $links }}
+        <p class="links-empty">No links yet.</p>
+        {{- end }}
+
+        {{- range $links.GroupByDate "2006" }}
+        <h2 class="post-year">{{ .Key }}</h2>
+        {{- range .Pages }}
+        {{- $url := .Params.link | default "" }}
+        {{- $parsed := urls.Parse $url }}
+        {{- /* Only http(s) links are output, so a javascript: or data: URL typed into the CMS can never become a clickable link. */}}
+        {{- if in (slice "http" "https") $parsed.Scheme }}
+        <article class="link-item">
+            <h3 class="link-item-title">
+                <a href="{{ $url }}" target="_blank" rel="noopener noreferrer nofollow">{{ .Title }}</a>
+            </h3>
+            <div class="link-item-meta">
+                {{ strings.TrimPrefix "www." $parsed.Host }} &middot;
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (site.Params.dateFormat | default "2 Jan 2006") }}</time>
+            </div>
+            {{- with .Content }}
+            <div class="link-item-note">{{ . }}</div>
+            {{- end }}
+            {{- with .Params.labels }}
+            <ul class="link-item-labels" aria-label="Labels">
+                {{- range . }}<li>{{ . }}</li>{{ end }}
+            </ul>
+            {{- end }}
+        </article>
+        {{- end }}
+        {{- end }}
+        {{- end }}
+    </main>
+</div>
+{{- end -}}

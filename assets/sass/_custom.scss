@@ -1,0 +1,62 @@
+// Site-specific styles. The theme imports this file last (assets/sass/main.scss → @import "custom"),
+// so these rules sit on top of the theme without forking it. Colour variables come from the theme.
+
+// ---------- Links page ----------
+.links-intro {
+  margin-bottom: 2rem;
+}
+
+.link-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid $smoke;
+
+  .link-item-title {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .link-item-meta {
+    color: $gray;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+  }
+
+  .link-item-note {
+    margin: 0.5rem 0 0;
+  }
+
+  .link-item-note p {
+    margin: 0;
+  }
+
+  .link-item-labels {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    li {
+      font-size: 0.75rem;
+      padding: 0.1rem 0.5rem;
+      border: 1px solid $smoke;
+      border-radius: 1rem;
+      color: $gray;
+    }
+  }
+}
+
+html.dark .link-item {
+  border-bottom-color: $dark-smoke;
+
+  .link-item-meta,
+  .link-item-labels li {
+    color: $dark-gray;
+    border-color: $dark-smoke;
+  }
+}
+
+.links-empty {
+  color: $gray;
+}

@@ -1,0 +1,40 @@
+{{- /*
+  Security and analytics additions to <head>. The theme includes this partial at the end of <head>,
+  before any page scripts run in <body>.
+
+  GitHub Pages cannot send custom HTTP response headers, so the Content Security Policy and the
+  Referrer Policy are delivered as <meta> tags. Limits of the meta form, noted in SECURITY.md:
+  frame-ancestors, report-uri and sandbox are ignored by browsers when set this way.
+*/ -}}
+{{- $ga := site.Params.analytics.googleAnalyticsID | default "" -}}
+{{- $useGA := and $ga hugo.IsProduction -}}
+
+{{- $scriptSrc := slice "'self'" -}}
+{{- $connectSrc := slice "'self'" -}}
+{{- if $useGA -}}
+  {{- $scriptSrc = $scriptSrc | append "https://www.googletagmanager.com" -}}
+  {{- $connectSrc = $connectSrc | append "https://*.google-analytics.com" "https://*.analytics.google.com" "https://*.googletagmanager.com" -}}
+{{- end -}}
+
+{{- $csp := slice
+  "default-src 'self'"
+  (printf "script-src %s" (delimit $scriptSrc " "))
+  (printf "connect-src %s" (delimit $connectSrc " "))
+  "style-src 'self'"
+  "img-src 'self' data: https:"
+  "font-src 'self'"
+  "manifest-src 'self'"
+  "object-src 'none'"
+  "base-uri 'self'"
+  "form-action 'none'"
+  "upgrade-insecure-requests"
+-}}
+<meta http-equiv="Content-Security-Policy" content="{{ delimit $csp "; " }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+{{- if $useGA }}
+{{- /* GA4 loaded without any inline script, so the CSP does not need 'unsafe-inline'. */}}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ $ga }}"></script>
+{{- $gaInit := resources.Get "js/ga-init.js" | minify | fingerprint }}
+<script src="{{ $gaInit.RelPermalink }}" integrity="{{ $gaInit.Data.Integrity }}" data-ga-id="{{ $ga }}"></script>
+{{- end }}

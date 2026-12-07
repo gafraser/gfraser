@@ -1,0 +1,99 @@
+# Respond:Recover — Hugo configuration
+# Built by GitHub Actions (.github/workflows/deploy.yml) with Hugo 0.140.2 extended.
+# Content is edited through Pages CMS (.pages.yml) or directly in this repository.
+
+baseURL = "https://www.gfraser.co.uk/"
+title = "Respond:Recover"
+languageCode = "en-gb"
+defaultContentLanguage = "en-gb"
+timeZone = "Europe/London"
+theme = "hugo-blog-awesome"
+
+enableEmoji = true
+enableRobotsTXT = true
+# Never publish drafts or future-dated content from the CI build.
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[pagination]
+  pagerSize = 10
+
+[services]
+  [services.rss]
+    limit = 20
+  # Comments are switched off: no Disqus shortname, and layouts/partials/comments.html is empty.
+  # Google Analytics is NOT configured here on purpose: the theme's built-in loader uses an
+  # inline script, which a strict Content Security Policy blocks. See [params.analytics].
+
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.goldmark.renderer]
+    # Raw HTML inside Markdown is NOT rendered. This stops anyone who can edit content
+    # (or a compromised CMS session) from injecting <script>/<iframe> into pages.
+    unsafe = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
+
+[[menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 10
+[[menus.main]]
+  name = "Posts"
+  pageRef = "/posts"
+  weight = 20
+[[menus.main]]
+  name = "Links"
+  pageRef = "/links"
+  weight = 30
+[[menus.main]]
+  name = "About"
+  pageRef = "/pages/about"
+  weight = 40
+
+[params]
+  sitename = "Respond:Recover"
+  description = "Posts about Operational Resilience"
+  defaultColor = "auto"
+  mainSections = ["posts"]
+  toc = false
+  tocOpen = false
+  goToTop = true
+  dateFormat = "2 Jan 2006"
+  rssFeedDescription = "summary"
+
+  [params.author]
+    name = "George Fraser"
+    intro = "Respond:Recover a blog about Operational Resilience"
+    description = "Information and posts related to Operational Resilience, Cyber and Organisational Strategy"
+
+  [params.analytics]
+    # Google Analytics 4 measurement ID. Set to "" to switch analytics off entirely
+    # (the CSP is tightened automatically when it is off).
+    googleAnalyticsID = "G-R6BLB4GJQJ"
+
+  [params.webmanifest]
+    name = "Respond:Recover"
+    short_name = "Respond:Recover"
+    theme_color = "#434648"
+    display = "standalone"
+
+  [params.browserconfig]
+    TileColor = "#2d89ef"
+
+  [[params.socialIcons]]
+    name = "twitter"
+    url = "https://twitter.com/georgeafraser"
+  [[params.socialIcons]]
+    name = "linkedin"
+    url = "https://www.linkedin.com/in/georgeafraser/"
+  [[params.socialIcons]]
+    name = "Rss"
+    url = "/index.xml"

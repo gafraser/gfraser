@@ -1,0 +1,98 @@
+# Build the Hugo site and deploy it to GitHub Pages.
+# Runs on every push to main (including every save from Pages CMS) and can be run by hand.
+# Pull requests (e.g. Dependabot updates) are built and checked, but never deployed.
+#
+# Hardening:
+# - Every third-party action is pinned to a full commit SHA (tag noted alongside).
+# - Default token permissions are read-only; only the deploy job can write to Pages.
+# - The Hugo binary is checked against the release's published SHA-256 checksums.
+# - Deploys go through the protected `github-pages` environment.
+# - A failed build never replaces the live site: the deploy job only runs if the build succeeds.
+
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer push supersedes a queued (not running) one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  HUGO_VERSION: 0.140.2
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository (with pinned theme submodule)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install Hugo extended (checksum verified)
+        run: |
+          set -euo pipefail
+          base="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+          deb="hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sums="hugo_${HUGO_VERSION}_checksums.txt"
+          cd "${RUNNER_TEMP}"
+          curl -fsSLO "${base}/${deb}"
+          curl -fsSLO "${base}/${sums}"
+          grep " ${deb}\$" "${sums}" | sha256sum --check --strict
+          sudo dpkg -i "${deb}"
+          hugo version
+
+      - name: Build
+        env:
+          HUGO_ENVIRONMENT: production
+          TZ: Europe/London
+        run: |
+          hugo --gc --minify
+
+      - name: Check that comments and inline scripts are absent
+        run: |
+          set -euo pipefail
+          if grep -rIl --include='*.html' -i 'disqus' public; then
+            echo "::error::Disqus markup found in build output"; exit 1
+          fi
+          # Every <script> tag must load an external file (src=) or be a JSON-LD data block.
+          bad=$(grep -rhoI --include='*.html' '<script[^>]*>' public | grep -v 'src=' | grep -v 'application/ld+json' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Inline <script> found; it would be blocked by the CSP:"; echo "$bad" | sort -u; exit 1
+          fi
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./public
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
