@@ -37,5 +37,5 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 {{- if $useCF }}
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ printf "{\"token\": %q}" $cfToken }}'></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ printf "{\"token\": %q}" $cfToken }}'></script>
 {{- end }}

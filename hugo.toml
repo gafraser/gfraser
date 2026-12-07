@@ -91,7 +91,7 @@ buildExpired = false
     # Cloudflare Web Analytics site token (Cloudflare dashboard -> Web Analytics -> Manage site).
     # Cookieless: it stores nothing on visitors' devices, so no consent banner is needed.
     # Leave "" to switch analytics off entirely (the CSP then drops the Cloudflare entries).
-    cloudflareToken = ""
+    cloudflareToken = "df43e54361744154997f25af8160c5a8"
 
   [params.webmanifest]
     name = "Respond:Recover"
