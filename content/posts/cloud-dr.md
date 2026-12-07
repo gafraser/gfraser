@@ -1,6 +1,6 @@
 ---
 title: "Cloud Disaster Recovery"
-date: 2022-12-24T15:31:55Z
+date: 2022-12-24T15:31:55
 draft: false
 toc: false
 images:

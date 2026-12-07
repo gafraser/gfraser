@@ -1,6 +1,6 @@
 ---
 title: "About"
-date: 2022-01-01T21:02:45Z
+date: 2022-01-01T21:02:45
 draft: false
 toc: false
 aliases:

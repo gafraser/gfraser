@@ -1,6 +1,6 @@
 ---
 title: "UK Operational Resilience Regulations"
-date: 2022-12-22T12:39:37Z
+date: 2022-12-22T12:39:37
 draft: false
 toc: false
 images:

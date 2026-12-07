@@ -1,6 +1,6 @@
 ---
 title: Principles For Data Recovery
-date: 2026-12-07T15:50:00
+date: 2023-10-20T18:34:42
 draft: false
 tags:
   - Data
