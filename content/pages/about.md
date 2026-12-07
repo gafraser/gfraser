@@ -1,30 +1,25 @@
 ---
-title: "About"
-date: 2022-01-01T21:02:45
+title: About
 draft: false
-toc: false
 aliases:
   - /about/
 ---
-I’m George Fraser, an Operational Resilience Specialist.
+I'm George Fraser, and I work on operational resilience. For twenty years my work has centred on one question: how do large, complex organisations keep serving their customers when things go seriously wrong?
 
-I’m currently Group Head of Operational Resilience Frameworks and SME for a Globally Systemic Bank. I also support the Scottish Government and sit on their National Cyber Resilience Advisory Board.
+I've worked on resilience in financial services since 2006. That has included large, complex banking programmes, recovery from significant operational incidents, and writing industry guidance, policy and frameworks. Most recently I spent more than seven years at a G-SIB, where I led a single global resilience strategy across all its markets. That work spanned retail, wealth, FX, and corporate and institutional banking, under UK, EU, US, Hong Kong and Singapore rules. I was designing resilience operating models well before the UK's operational resilience rules made them a requirement.
 
-Since 2006 I’ve been working to improve resilience within the financial services sector, helping to ensure that large banks meet their moral and societal expectations in the provision of banking services.
+I've also supported the Scottish Government as a member of its National Cyber Resilience Advisory Board.
 
-I’ve been involved in large complex banking programmes, recovery from significant operational incidents, and the development of industry guidance, policies and frameworks related to resilience.
+I see resilience as a property of systems, not just a compliance outcome. That's why I'm currently interested in:
 
-I’m currently interested in:
+- How systemic complexity creates failure, and how to design for it
+- Recovering from catastrophic scenarios such as destructive ransomware, and what a "minimum viable bank" needs to look like
+- Cybernetics, the Viable System Model and systems-safety thinking (STAMP, Safety-II) applied to resilience control and operating model design
+- Measuring and modelling resilience quantitatively, and what that could mean for how firms allocate capital
+- Finding failures before customers do, through chaos engineering and adaptive incident response
+- Operating models for AI in large enterprises
 
-- Resilience issues caused by systemic complexity
-- Recovery from complex failure scenarios such as catastrophic Ransomware
-- Chaos Engineering for pre-emptive identification of failures in production
-- Adaptation of complex enterprise architectures
-- Response systems for maintaining service during incidents
-- Organisational design, operating models, and cybernetics
-- Resilience strategies and patterns
-
-For those who wish to get in touch, you can contact me
+If you'd like to get in touch, you can contact me:
 
 via Linkedin (<https://www.linkedin.com/in/georgeafraser>)
 

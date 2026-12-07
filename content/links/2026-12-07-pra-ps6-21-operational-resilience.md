@@ -9,4 +9,4 @@ labels:
   - PRA
   - Regulation
 ---
-Example entry, saved as a draft so it is not published. Edit or delete it in Pages CMS, or untick Draft to publish it.
+
