@@ -1,9 +1,8 @@
 ---
-title: "Privacy"
+title: Privacy
 date: 2026-12-07T16:30:00
 draft: false
 ---
-
 This site does not use cookies, does not run advertising, and does not track you across other websites.
 
 ## Visitor statistics
@@ -19,7 +18,3 @@ The site is hosted on [GitHub Pages](https://pages.github.com/). Like any web se
 ## Light and dark mode
 
 If you click the light/dark switch, your choice is saved in your browser's local storage so the next page uses it. It never leaves your device. Clearing this site's data in your browser removes it.
-
-## Contact
-
-Questions about this page: contact me via [LinkedIn](https://www.linkedin.com/in/georgeafraser/).
