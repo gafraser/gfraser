@@ -26,6 +26,20 @@ buildExpired = false
   # Google Analytics is NOT configured here on purpose: the theme's built-in loader uses an
   # inline script, which a strict Content Security Policy blocks. See [params.analytics].
 
+# Link entries (content/links/*.md) never get a page of their own: they appear only on /links/
+# and in /links/index.xml, and stay out of the sitemap. Targeted at regular pages only, so the
+# /links/ section page itself is still built. (Kept here, not in content/links/_index.md,
+# so Pages CMS edits to that file cannot remove it.)
+[[cascade]]
+  [cascade._target]
+    kind = "page"
+    path = "/links/**"
+  [cascade.build]
+    list = "always"
+    render = "never"
+  [cascade.sitemap]
+    disable = true
+
 [taxonomies]
   tag = "tags"
 

@@ -132,23 +132,6 @@ content:
       - name: description
         label: Description
         type: text
-      - name: cascade
-        label: Build settings (do not change)
-        type: object
-        hidden: true
-        fields:
-          - name: build
-            type: object
-            fields:
-              - name: render
-                type: string
-              - name: list
-                type: string
-          - name: sitemap
-            type: object
-            fields:
-              - name: disable
-                type: boolean
       - name: body
         label: Intro text
         type: text
