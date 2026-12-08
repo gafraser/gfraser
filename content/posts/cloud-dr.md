@@ -1,12 +1,11 @@
 ---
-title: "Cloud Disaster Recovery"
-date: 2022-12-24T15:31:55
+title: Cloud Disaster Recovery
+date: 2022-12-24T15:31:00
 draft: false
-toc: false
-images:
-tags: 
+tags:
   - Cloud
   - DR
+toc: false
 ---
 Disaster Recovery in the Cloud 
 
@@ -77,35 +76,6 @@ Current policy requirements are written to ensure sufficient risk assessment is 
 Multi-region solutions imply additional complexity due to Networking and latency issues, but must be chosen for critical services, unless using a combination and local hosting to provide capabilities. Chosen solutions must demonstrate how they will achieve the Recovery Time and Recovery Point Objectives specified by the service owner.
 
 Additional guidance on resilience, and DR patterns for cloud deployments will be provided in a future paper.
-
-
-Patterns of Cloud Resilience
-
-Pilot light
-Availability vs. Disaster
-Multi-Cloud
-
-Traditional vs. Rebuild
-
-
-
-
-
-Cloud Resilience Principles
-
-Recreatability
-
-Horizontal Scaling
-
-Stateless Services
-
-Immutable deployments - no changes possible to prod systems, changes have to be made, tested and deployed.
-
-
-
-
-
-
 
 [A4A8CAE5-F907-4068-BB87-1E92F4C1D503-1781-000002ED07ED0586]: ../../Images/A4A8CAE5-F907-4068-BB87-1E92F4C1D503-1781-000002ED07ED0586.png
 
